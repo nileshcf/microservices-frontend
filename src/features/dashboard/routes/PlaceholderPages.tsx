@@ -15,13 +15,13 @@ interface PlaceholderProps {
 
 const Placeholder: React.FC<PlaceholderProps> = ({ title, subtitle, icon }) => (
   <div className="flex flex-col items-center justify-center min-h-[60vh] animate-fade-up">
-    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-500/15 text-brand-400 mb-4">
+    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-100 text-brand-950 mb-4">
       {icon}
     </div>
-    <h2 className="font-display text-2xl font-bold text-white">{title}</h2>
-    <p className="mt-2 text-sm text-slate-400 max-w-sm text-center">{subtitle}</p>
-    <div className="mt-6 rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-2">
-      <span className="text-xs font-medium text-slate-500">
+    <h2 className="text-2xl font-bold text-brand-950">{title}</h2>
+    <p className="mt-2 text-sm text-ink-muted max-w-sm text-center">{subtitle}</p>
+    <div className="mt-6 rounded-xl border border-surface-border bg-surface-subtle px-4 py-2">
+      <span className="text-xs font-medium text-ink-subtle">
         Connect your Spring Boot API endpoint to populate this page.
       </span>
     </div>

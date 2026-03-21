@@ -35,6 +35,11 @@ const LoginForm: React.FC = () => {
   const serverError     = useSelector(selectAuthError);
   const isAuthenticated = useSelector(selectIsAuthenticated);
 
+  // Clear any stale loading/error state when the page mounts
+  useEffect(() => {
+    dispatch(clearError());
+  }, [dispatch]);
+
   // If already authenticated (e.g. page refresh), redirect immediately
   useEffect(() => {
     if (isAuthenticated) {
@@ -110,9 +115,10 @@ const LoginForm: React.FC = () => {
         <a
           href="#"
           className="
-            text-xs font-medium text-brand-600
-            transition-colors hover:text-brand-800
+            text-xs font-medium text-brand-950
+            transition-colors hover:text-brand-700
             focus:outline-none focus:underline
+            underline underline-offset-4
           "
         >
           Forgot password?

@@ -26,13 +26,51 @@
 
   /* Focus ring — only show on keyboard navigation */
   :focus-visible {
-    @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+    @apply outline-none ring-2 ring-ink ring-offset-2;
   }
 
   /* Smooth transitions on interactive elements */
   a,
   button {
-    @apply transition-colors duration-150;
+    @apply transition-all duration-200;
+  }
+
+  /* Crisp image rendering */
+  img {
+    @apply max-w-full h-auto;
+  }
+}
+
+/* ── Component layer ─────────────────────────────────────────────────────── */
+@layer components {
+  /* Nike-style nav link with animated underline */
+  .nav-link {
+    @apply relative text-sm font-medium text-ink;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-[2px] w-0 bg-ink transition-all duration-300;
+  }
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* Section container — Nike uses generous max-widths */
+  .section-container {
+    @apply mx-auto w-full max-w-[1440px] px-6 lg:px-12;
+  }
+
+  /* Product card hover lift */
+  .product-card {
+    @apply transition-transform duration-300 ease-out;
+  }
+  .product-card:hover {
+    @apply -translate-y-1;
+  }
+
+  /* Promo bar ticker */
+  .promo-ticker {
+    @apply flex items-center gap-12 whitespace-nowrap;
   }
 }
 
@@ -46,8 +84,17 @@
     overflow: hidden;
   }
 
-  /* Glass morphism helper */
-  .glass {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  /* Hide scrollbar but keep scroll */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Text balance for headings */
+  .text-balance {
+    text-wrap: balance;
   }
 }

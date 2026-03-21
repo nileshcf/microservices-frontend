@@ -4,10 +4,11 @@
 
 export const ROUTES = {
   ROOT:       '/',
+  HOME:       '/',
 
   // ── Auth ──────────────────────────────────────────────────────────
-  LOGIN:      'user/auth/login',
-  SIGNUP:     'user/auth/register',
+  LOGIN:      '/auth/login',
+  SIGNUP:     '/auth/signup',
 
   // ── Dashboard ─────────────────────────────────────────────────────
   DASHBOARD:  '/dashboard',

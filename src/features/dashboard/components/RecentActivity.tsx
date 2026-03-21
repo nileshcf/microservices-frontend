@@ -1,8 +1,5 @@
 /**
- * RecentActivity
- *
- * Activity feed showing the last N events.
- * Data is static/mock here — wire to your Spring Boot /api/activity endpoint.
+ * RecentActivity — White-theme activity feed
  */
 
 import React from 'react';
@@ -23,16 +20,16 @@ const MOCK_ACTIVITY: ActivityItem[] = [
   { id: 6, description: 'API key generated',                       time: '2 days ago', type: 'create' },
 ];
 
-const typeStyles: Record<ActivityItem['type'], { dot: string; bg: string }> = {
-  login:  { dot: 'bg-brand-400',   bg: 'bg-brand-500/10'   },
-  update: { dot: 'bg-amber-400',   bg: 'bg-amber-500/10'   },
-  create: { dot: 'bg-emerald-400', bg: 'bg-emerald-500/10' },
-  delete: { dot: 'bg-red-400',     bg: 'bg-red-500/10'     },
+const typeStyles: Record<ActivityItem['type'], { dot: string }> = {
+  login:  { dot: 'bg-brand-950' },
+  update: { dot: 'bg-amber-500' },
+  create: { dot: 'bg-emerald-500' },
+  delete: { dot: 'bg-red-500' },
 };
 
 const RecentActivity: React.FC = () => (
-  <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5">
-    <h2 className="mb-4 text-sm font-semibold text-white">Recent Activity</h2>
+  <div className="rounded-2xl border border-surface-border bg-white p-5">
+    <h2 className="mb-4 text-sm font-semibold text-brand-950">Recent Activity</h2>
 
     <ul className="space-y-3">
       {MOCK_ACTIVITY.map((item) => {
@@ -41,8 +38,8 @@ const RecentActivity: React.FC = () => (
           <li key={item.id} className="flex items-start gap-3">
             <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${style.dot}`} />
             <div className="flex-1 min-w-0">
-              <p className="text-sm text-slate-300 leading-snug">{item.description}</p>
-              <p className="mt-0.5 text-xs text-slate-600">{item.time}</p>
+              <p className="text-sm text-brand-900 leading-snug">{item.description}</p>
+              <p className="mt-0.5 text-xs text-ink-subtle">{item.time}</p>
             </div>
           </li>
         );

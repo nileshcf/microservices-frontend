@@ -1,14 +1,8 @@
 /**
- * Input — Shared UI Primitive
+ * Input — Shared UI Primitive (Nike-style)
  *
- * A fully accessible, controlled input component compatible with
- * React Hook Form's `register()` (forwarded ref + spread props).
- *
- * Supports:
- *  - Label, placeholder, error message
- *  - Password toggle (show/hide)
- *  - Disabled state
- *  - Focus glow ring matching brand palette
+ * Clean, minimal input for white-themed pages.
+ * Compatible with React Hook Form's `register()`.
  */
 
 import React, { forwardRef, useState, useId } from 'react';
@@ -33,7 +27,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={id}
-            className="text-sm font-medium text-slate-300"
+            className="text-sm font-medium text-brand-950"
           >
             {label}
           </label>
@@ -48,14 +42,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={!!error}
             aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
             className={`
-              w-full rounded-xl border px-4 py-3 text-sm
-              bg-white/[0.06] text-white placeholder:text-slate-500
+              w-full rounded-lg border px-4 py-3 text-sm
+              bg-white text-brand-950 placeholder:text-ink-subtle
               transition-all duration-200 outline-none
               ${error
-                ? 'border-red-500/60 focus:border-red-500 focus:ring-2 focus:ring-red-500/30'
-                : 'border-white/10 focus:border-brand-500/60 focus:ring-2 focus:ring-brand-500/25'
+                ? 'border-accent focus:border-accent focus:ring-2 focus:ring-accent/20'
+                : 'border-surface-border focus:border-brand-950 focus:ring-2 focus:ring-brand-950/10'
               }
-              ${disabled ? 'cursor-not-allowed opacity-50' : ''}
+              ${disabled ? 'cursor-not-allowed opacity-50 bg-surface-subtle' : ''}
               ${isPassword ? 'pr-11' : ''}
               ${className}
             `}
@@ -71,7 +65,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               aria-label={showPassword ? 'Hide password' : 'Show password'}
               className="
                 absolute right-3 top-1/2 -translate-y-1/2
-                text-slate-400 transition-colors hover:text-slate-200
+                text-ink-muted transition-colors hover:text-brand-950
                 focus:outline-none
               "
             >
@@ -94,14 +88,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
         {/* Validation error */}
         {error && (
-          <p id={`${id}-error`} role="alert" className="text-xs text-red-400">
+          <p id={`${id}-error`} role="alert" className="text-xs text-accent">
             {error}
           </p>
         )}
 
         {/* Hint (shown when no error) */}
         {hint && !error && (
-          <p id={`${id}-hint`} className="text-xs text-slate-500">
+          <p id={`${id}-hint`} className="text-xs text-ink-subtle">
             {hint}
           </p>
         )}

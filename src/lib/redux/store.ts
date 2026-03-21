@@ -44,7 +44,7 @@ const persistConfig = {
    * it is re-fetched on demand and should not survive refreshes stale.
    */
   whitelist: ['auth'],
-} as const;
+};
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 

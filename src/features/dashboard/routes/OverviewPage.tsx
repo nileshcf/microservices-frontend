@@ -1,8 +1,5 @@
 /**
- * OverviewPage
- *
- * The main landing page after login.
- * Shows: welcome banner, stat cards, recent activity feed.
+ * OverviewPage — White-theme dashboard overview
  */
 
 import React from 'react';
@@ -11,7 +8,7 @@ import { selectCurrentUser } from '@/features/auth/store/authSelectors';
 import StatCard       from '@/features/dashboard/components/StatCard';
 import RecentActivity from '@/features/dashboard/components/RecentActivity';
 
-// ── Icon helpers (inline SVG keeps bundle clean) ──────────────────────────────
+// ── Icon helpers ──────────────────────────────────────────────────────────────
 
 const UsersIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
@@ -54,19 +51,19 @@ const OverviewPage: React.FC = () => {
     <div className="space-y-8 animate-fade-up">
 
       {/* Welcome banner */}
-      <div className="rounded-2xl border border-brand-500/20 bg-brand-500/[0.06] px-6 py-5">
+      <div className="rounded-2xl border border-surface-border bg-white px-6 py-5">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
-            <h2 className="font-display text-xl font-bold text-white">
+            <h2 className="text-xl font-bold text-brand-950">
               {greeting()}, {user?.email.split('@')[0] ?? 'there'} 👋
             </h2>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-ink-muted">
               Here's what's happening with your account today.
             </p>
           </div>
-          <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-medium text-emerald-400">All systems operational</span>
+          <div className="flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-xs font-medium text-emerald-700">All systems operational</span>
           </div>
         </div>
       </div>
@@ -116,16 +113,16 @@ const OverviewPage: React.FC = () => {
         </div>
 
         {/* Account info — 1 col */}
-        <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5">
-          <h2 className="mb-4 text-sm font-semibold text-white">Account Details</h2>
+        <div className="rounded-2xl border border-surface-border bg-white p-5">
+          <h2 className="mb-4 text-sm font-semibold text-brand-950">Account Details</h2>
 
-          <div className="flex flex-col items-center gap-3 pb-4 border-b border-white/[0.06]">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-500/20 text-2xl font-bold text-brand-400">
+          <div className="flex flex-col items-center gap-3 pb-4 border-b border-surface-border">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-950 text-2xl font-bold text-white">
               {user?.email.charAt(0).toUpperCase() ?? '?'}
             </div>
             <div className="text-center">
-              <p className="font-medium text-white">{user?.email ?? '—'}</p>
-              <p className="text-xs text-slate-500 mt-0.5">{user?.roles.join(', ') ?? 'User'}</p>
+              <p className="font-medium text-brand-950">{user?.email ?? '—'}</p>
+              <p className="text-xs text-ink-subtle mt-0.5">{user?.roles.join(', ') ?? 'User'}</p>
             </div>
           </div>
 
@@ -139,8 +136,8 @@ const OverviewPage: React.FC = () => {
               },
             ].map(({ label, value }) => (
               <div key={label} className="flex justify-between gap-2">
-                <dt className="text-xs text-slate-500">{label}</dt>
-                <dd className="text-xs font-medium text-slate-300 text-right truncate max-w-[140px]">{value}</dd>
+                <dt className="text-xs text-ink-subtle">{label}</dt>
+                <dd className="text-xs font-medium text-brand-900 text-right truncate max-w-[140px]">{value}</dd>
               </div>
             ))}
           </dl>

@@ -1,10 +1,5 @@
 /**
- * Sidebar
- *
- * Left navigation panel with:
- *   - App branding
- *   - Nav links (active state via NavLink)
- *   - Logout button at the bottom
+ * Sidebar — White-theme dashboard navigation
  */
 
 import React from 'react';
@@ -12,7 +7,6 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { logoutThunk }          from '@/features/auth/store/authSlice';
 import { selectCurrentUser }    from '@/features/auth/store/authSelectors';
-import { env }                  from '@/config/env';
 import { ROUTES }               from '@/config/constants';
 import type { AppDispatch }     from '@/lib/redux/store';
 
@@ -81,32 +75,27 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
     flex items-center gap-3 rounded-xl px-3 py-2.5
     text-sm font-medium transition-all duration-150
   `;
-  const inactiveLink = `${baseLink} text-slate-400 hover:bg-white/5 hover:text-white`;
-  const activeLink   = `${baseLink} bg-brand-500/15 text-brand-400 shadow-sm`;
+  const inactiveLink = `${baseLink} text-ink-muted hover:bg-surface-subtle hover:text-brand-950`;
+  const activeLink   = `${baseLink} bg-brand-950 text-white shadow-sm`;
 
   return (
     <aside
       className={`
         fixed inset-y-0 left-0 z-30 flex w-64 flex-col
-        border-r border-white/[0.06] bg-[#0d1117]
+        border-r border-surface-border bg-white
         transition-transform duration-300 ease-in-out
         lg:static lg:translate-x-0
         ${open ? 'translate-x-0' : '-translate-x-full'}
       `}
     >
       {/* Brand */}
-      <div className="flex items-center gap-3 border-b border-white/[0.06] px-5 py-5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" className="h-4 w-4" aria-hidden="true">
-            <path fillRule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clipRule="evenodd" />
-          </svg>
-        </div>
-        <span className="font-display text-base font-semibold text-white">{env.APP_NAME}</span>
+      <div className="flex items-center gap-3 border-b border-surface-border px-5 py-5">
+        <span className="text-lg font-bold tracking-[-0.04em] uppercase text-brand-950">Elevate</span>
 
         {/* Mobile close button */}
         <button
           onClick={onClose}
-          className="ml-auto rounded-lg p-1 text-slate-400 hover:text-white lg:hidden"
+          className="ml-auto rounded-lg p-1 text-ink-muted hover:text-brand-950 lg:hidden"
           aria-label="Close sidebar"
         >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5">
@@ -117,7 +106,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
 
       {/* Nav */}
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-        <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-widest text-slate-600">
+        <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-widest text-ink-subtle">
           Main
         </p>
         {navItems.map((item) => (
@@ -135,15 +124,15 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
       </nav>
 
       {/* User + Logout */}
-      <div className="border-t border-white/[0.06] p-3">
+      <div className="border-t border-surface-border p-3">
         {user && (
           <div className="mb-2 flex items-center gap-3 rounded-xl px-3 py-2">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-500/20 text-sm font-semibold text-brand-400">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-950 text-sm font-semibold text-white">
               {user.email.charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-white">{user.email}</p>
-              <p className="truncate text-xs text-slate-500">{user.roles[0] ?? 'User'}</p>
+              <p className="truncate text-sm font-medium text-brand-950">{user.email}</p>
+              <p className="truncate text-xs text-ink-subtle">{user.roles[0] ?? 'User'}</p>
             </div>
           </div>
         )}
@@ -152,9 +141,9 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
           onClick={handleLogout}
           className="
             flex w-full items-center gap-3 rounded-xl px-3 py-2.5
-            text-sm font-medium text-slate-400
+            text-sm font-medium text-ink-muted
             transition-all duration-150
-            hover:bg-red-500/10 hover:text-red-400
+            hover:bg-accent-light hover:text-accent
           "
         >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">

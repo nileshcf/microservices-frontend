@@ -43,24 +43,25 @@ export interface RefreshTokenRequest {
  * Maps to Spring Security's UserDetails / a UserDto.
  */
 export interface User {
-  readonly id:        number;
+  readonly userId:    string;
   readonly email:     string;
-  readonly firstName: string;
-  readonly lastName:  string;
   /** e.g. ["ROLE_USER", "ROLE_ADMIN"] — matches Spring's GrantedAuthority */
   readonly roles:     readonly string[];
-  readonly createdAt: string; // ISO-8601
+  readonly createdAt?: string; // ISO-8601 — may not always be present
 }
 
 /**
  * Full response from POST /api/auth/login and POST /api/auth/refresh.
+ * Flat structure — user fields are at the top level alongside tokens.
  */
 export interface AuthResponse {
   readonly accessToken:  string;
   readonly refreshToken: string;
-  readonly tokenType:    'Bearer';
+  readonly tokenType:    string;
   readonly expiresIn:    number;
-  readonly user:         User;
+  readonly userId:       string;
+  readonly email:        string;
+  readonly roles:        readonly string[];
 }
 
 /**

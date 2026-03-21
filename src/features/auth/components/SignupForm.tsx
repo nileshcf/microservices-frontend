@@ -137,11 +137,11 @@ const SignupForm: React.FC = () => {
         Create Account
       </Button>
 
-      <p className="text-center text-xs text-slate-500">
+      <p className="text-center text-sm text-ink-muted">
         Already have an account?{' '}
         <Link
           to={ROUTES.LOGIN}
-          className="font-medium text-brand-400 transition-colors hover:text-brand-300"
+          className="font-semibold text-brand-950 underline underline-offset-4 hover:text-brand-700"
         >
           Sign in
         </Link>

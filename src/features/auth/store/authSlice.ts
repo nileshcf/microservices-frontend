@@ -104,7 +104,8 @@ const authSlice = createSlice({
 
   reducers: {
     clearError(state) {
-      state.error = null;
+      state.error     = null;
+      state.isLoading = false;
     },
     setTokens(state, action: PayloadAction<{ accessToken: string; refreshToken: string }>) {
       state.accessToken     = action.payload.accessToken;
@@ -124,7 +125,11 @@ const authSlice = createSlice({
       .addCase(loginThunk.fulfilled, (state, action: PayloadAction<AuthResponse>) => {
         state.isLoading       = false;
         state.isAuthenticated = true;
-        state.user            = action.payload.user;
+        state.user            = {
+          userId: action.payload.userId,
+          email:  action.payload.email,
+          roles:  [...action.payload.roles],
+        };
         state.accessToken     = action.payload.accessToken;
         state.refreshToken    = action.payload.refreshToken;
         state.error           = null;

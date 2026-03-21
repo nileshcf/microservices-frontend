@@ -42,10 +42,10 @@ export const selectAccessToken = createSelector(
   (auth) => auth.accessToken,
 );
 
-/** Derived: full display name for the authenticated user */
+/** Derived: display name for the authenticated user (email username) */
 export const selectUserDisplayName = createSelector(
   selectCurrentUser,
-  (user) => (user ? `${user.firstName} ${user.lastName}` : null),
+  (user) => (user ? user.email.split('@')[0] : null),
 );
 
 /** Derived: true if the current user has the given role (Spring-style) */

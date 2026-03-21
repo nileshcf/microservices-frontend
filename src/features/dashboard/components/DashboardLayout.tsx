@@ -1,11 +1,5 @@
 /**
- * DashboardLayout
- *
- * Persistent shell that wraps every dashboard page.
- * Contains:
- *   - Sidebar (collapsible on mobile)
- *   - Topbar (user menu, notifications)
- *   - <Outlet /> where child pages render
+ * DashboardLayout — Clean white shell for dashboard pages
  */
 
 import React, { useState } from 'react';
@@ -17,12 +11,12 @@ const DashboardLayout: React.FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#0b0f1a]">
+    <div className="flex h-screen overflow-hidden bg-surface-subtle">
 
       {/* Mobile sidebar backdrop */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-20 bg-black/60 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-20 bg-black/30 backdrop-blur-sm lg:hidden"
           onClick={() => setSidebarOpen(false)}
           aria-hidden="true"
         />

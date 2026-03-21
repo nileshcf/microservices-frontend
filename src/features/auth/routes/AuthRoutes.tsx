@@ -17,8 +17,8 @@ const SignupPage = lazy(() => import('@/features/auth/routes/SignupPage'));
 const AuthRoutes: React.FC = () => (
   <AuthLayout>
     <Suspense fallback={
-      <div className="flex min-h-screen items-center justify-center bg-[#0b0f1a]">
-        <Spinner className="h-8 w-8 text-brand-500" />
+      <div className="flex min-h-screen items-center justify-center bg-white">
+        <Spinner className="h-8 w-8 text-brand-950" />
       </div>
     }>
       <Routes>
