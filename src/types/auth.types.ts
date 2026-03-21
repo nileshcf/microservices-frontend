@@ -1,20 +1,34 @@
 /**
  * Auth Domain Types
  *
- * These interfaces are intentionally designed to mirror the JSON structures
- * returned by a standard Spring Boot + Spring Security + JWT backend.
- *
- * Example Spring Boot response class equivalent:
- *   public record AuthResponse(String accessToken, String refreshToken, UserDto user) {}
- *   public record UserDto(Long id, String email, String firstName, String lastName, List<String> roles) {}
+ * These interfaces mirror the JSON structures returned by a standard
+ * Spring Boot + Spring Security + JWT backend.
  */
 
-// ── Inbound: what the React form collects ────────────────────────────────────
+// ── Inbound: what the React forms collect ────────────────────────────────────
 
 /** Payload sent to POST /api/auth/login */
 export interface LoginRequest {
   readonly email:    string;
   readonly password: string;
+}
+
+/**
+ * Payload sent to POST /api/auth/signup
+ *
+ * Mirrors the Spring Boot SignupRequest record exactly:
+ *   public record SignupRequest(
+ *     @NotBlank @Email               String email,
+ *     @NotBlank @Size(min=6)         String password,
+ *     @NotBlank                      String username,
+ *     @NotBlank @Size(min=10,max=10) String phoneNumber
+ *   ) {}
+ */
+export interface SignupRequest {
+  readonly email:       string;
+  readonly password:    string;
+  readonly username:    string;
+  readonly phoneNumber: string;
 }
 
 /** Payload sent to POST /api/auth/refresh */
@@ -26,7 +40,7 @@ export interface RefreshTokenRequest {
 
 /**
  * User entity returned by the backend.
- * Maps to Spring Security's UserDetails / a UserDto in the response body.
+ * Maps to Spring Security's UserDetails / a UserDto.
  */
 export interface User {
   readonly id:        number;
@@ -40,28 +54,25 @@ export interface User {
 
 /**
  * Full response from POST /api/auth/login and POST /api/auth/refresh.
- *
- * Spring Boot example:
- *   {
- *     "accessToken":  "eyJhbGci...",
- *     "refreshToken": "dGhpcyBp...",
- *     "tokenType":    "Bearer",
- *     "expiresIn":    3600,
- *     "user":         { ... }
- *   }
  */
 export interface AuthResponse {
   readonly accessToken:  string;
   readonly refreshToken: string;
   readonly tokenType:    'Bearer';
-  /** Seconds until the access token expires */
   readonly expiresIn:    number;
   readonly user:         User;
 }
 
+/**
+ * Response from POST /api/auth/signup.
+ * Adjust to match your actual Spring Boot response body.
+ */
+export interface SignupResponse {
+  readonly message: string;
+}
+
 // ── Redux Auth State ──────────────────────────────────────────────────────────
 
-/** Shape of the auth slice in the Redux store */
 export interface AuthState {
   user:            User | null;
   accessToken:     string | null;

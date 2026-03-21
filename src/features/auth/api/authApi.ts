@@ -1,12 +1,11 @@
 /**
  * Auth API — RTK Query service
  *
- * Defines all API calls scoped to the auth feature.
- * Uses the shared Axios instance (with interceptors) under the hood via a
- * custom baseQuery, keeping the Bearer token injection DRY.
- *
- * Java analogy: this is the equivalent of an `@Service` class that wraps
- * `RestTemplate` / `WebClient` calls for the auth domain.
+ * Endpoints:
+ *   login        POST /api/auth/login
+ *   signup       POST /api/auth/signup
+ *   refreshToken POST /api/auth/refresh
+ *   logout       POST /api/auth/logout
  */
 
 import { createApi } from '@reduxjs/toolkit/query/react';
@@ -15,25 +14,21 @@ import type { AxiosRequestConfig, AxiosError } from 'axios';
 
 import apiClient                from '@/lib/axios/axiosInstance';
 import { API_ENDPOINTS }       from '@/config/constants';
-import type { AuthResponse }   from '@/types/auth.types';
-import type { SerializedApiError } from '@/types/api.types';
 import type {
+  AuthResponse,
   LoginRequest,
+  SignupRequest,
+  SignupResponse,
   RefreshTokenRequest,
 } from '@/types/auth.types';
+import type { SerializedApiError } from '@/types/api.types';
 
 // ── Custom Axios base query ────────────────────────────────────────────────────
 
-/**
- * RTK Query's default `fetchBaseQuery` uses the Fetch API.
- * We swap it with our intercepted Axios instance so that the Bearer token
- * injection and 401-refresh logic defined in axiosInstance.ts apply
- * automatically to every RTK Query call.
- */
 const axiosBaseQuery: BaseQueryFn<
-  AxiosRequestConfig,        // arg type
-  unknown,                   // result type
-  SerializedApiError         // error type
+  AxiosRequestConfig,
+  unknown,
+  SerializedApiError
 > = async (config) => {
   try {
     const result = await apiClient(config);
@@ -56,10 +51,7 @@ export const authApi = createApi({
   baseQuery:   axiosBaseQuery,
   endpoints:   (builder) => ({
 
-    /**
-     * POST /api/auth/login
-     * Equivalent to Spring's `authenticationManager.authenticate()`
-     */
+    /** POST /api/auth/login */
     login: builder.mutation<AuthResponse, LoginRequest>({
       query: (credentials) => ({
         url:    API_ENDPOINTS.AUTH.LOGIN,
@@ -69,9 +61,19 @@ export const authApi = createApi({
     }),
 
     /**
-     * POST /api/auth/refresh
-     * Accepts a refresh token, returns new access + refresh tokens.
+     * POST /api/auth/signup
+     * Matches Spring Boot SignupRequest record:
+     *   email, password, username, phoneNumber
      */
+    signup: builder.mutation<SignupResponse, SignupRequest>({
+      query: (body) => ({
+        url:    API_ENDPOINTS.AUTH.SIGNUP,
+        method: 'POST',
+        data:   body,
+      }),
+    }),
+
+    /** POST /api/auth/refresh */
     refreshToken: builder.mutation<AuthResponse, RefreshTokenRequest>({
       query: (body) => ({
         url:    API_ENDPOINTS.AUTH.REFRESH,
@@ -80,10 +82,7 @@ export const authApi = createApi({
       }),
     }),
 
-    /**
-     * POST /api/auth/logout
-     * Invalidates the refresh token on the server.
-     */
+    /** POST /api/auth/logout */
     logout: builder.mutation<void, void>({
       query: () => ({
         url:    API_ENDPOINTS.AUTH.LOGOUT,
@@ -93,9 +92,9 @@ export const authApi = createApi({
   }),
 });
 
-// Export auto-generated hooks for use in components
 export const {
   useLoginMutation,
+  useSignupMutation,
   useRefreshTokenMutation,
   useLogoutMutation,
 } = authApi;

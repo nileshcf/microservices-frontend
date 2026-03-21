@@ -1,19 +1,19 @@
 /**
- * Auth feature — public API barrel
- *
- * Only export what other features/modules are allowed to consume.
- * Internal implementation files (store internals, sub-components) are NOT
- * re-exported here — they are considered private to the auth module.
- *
- * Java analogy: this is the module's public interface, like a package's
- * exported classes vs. package-private helpers.
+ * Auth feature — public barrel export
  */
 
 // Types
-export type { LoginRequest, AuthResponse, User, AuthState } from '@/types/auth.types';
+export type {
+  LoginRequest,
+  SignupRequest,
+  SignupResponse,
+  AuthResponse,
+  User,
+  AuthState,
+} from '@/types/auth.types';
 
 // Store — actions & selectors
-export { loginThunk, logoutThunk, clearError, setTokens } from './store/authSlice';
+export { loginThunk, signupThunk, logoutThunk, clearError, setTokens } from './store/authSlice';
 export {
   selectCurrentUser,
   selectIsAuthenticated,
@@ -25,7 +25,11 @@ export {
 } from './store/authSelectors';
 
 // RTK Query hooks
-export { useLoginMutation, useLogoutMutation } from './api/authApi';
+export {
+  useLoginMutation,
+  useSignupMutation,
+  useLogoutMutation,
+} from './api/authApi';
 
 // Routes (consumed by AppRouter)
 export { default as AuthRoutes } from './routes/AuthRoutes';
