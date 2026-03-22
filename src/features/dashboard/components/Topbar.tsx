@@ -3,9 +3,10 @@
  */
 
 import React from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { selectCurrentUser } from '@/features/auth/store/authSelectors';
+import { selectUserProfile } from '@/features/user/store/userSelectors';
 import { ROUTES } from '@/config/constants';
 
 interface TopbarProps {
@@ -17,12 +18,18 @@ const PAGE_TITLES: Record<string, string> = {
   [ROUTES.ANALYTICS]: 'Analytics',
   [ROUTES.USERS]:     'Users',
   [ROUTES.SETTINGS]:  'Settings',
+  [ROUTES.PROFILE]:   'Profile',
 };
 
 const Topbar: React.FC<TopbarProps> = ({ onMenuClick }) => {
   const location = useLocation();
+  const navigate = useNavigate();
   const user     = useSelector(selectCurrentUser);
+  const profile  = useSelector(selectUserProfile);
   const title    = PAGE_TITLES[location.pathname] ?? 'Dashboard';
+
+  const displayName = profile?.name || profile?.username || user?.email || 'User';
+  const initial     = (profile?.name || profile?.username || user?.email || '?').charAt(0).toUpperCase();
 
   return (
     <header className="flex h-16 shrink-0 items-center gap-4 border-b border-surface-border bg-white px-6">
@@ -58,20 +65,23 @@ const Topbar: React.FC<TopbarProps> = ({ onMenuClick }) => {
         {/* Divider */}
         <div className="h-6 w-px bg-surface-border" />
 
-        {/* User avatar */}
-        <div className="flex items-center gap-2.5">
+        {/* User avatar — clickable to profile */}
+        <button
+          onClick={() => navigate(ROUTES.PROFILE)}
+          className="flex items-center gap-2.5 rounded-xl px-2 py-1 -mx-2 transition-colors hover:bg-surface-subtle"
+        >
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-950 text-sm font-semibold text-white">
-            {user?.email.charAt(0).toUpperCase() ?? '?'}
+            {initial}
           </div>
-          <div className="hidden sm:block">
+          <div className="hidden sm:block text-left">
             <p className="text-sm font-medium text-brand-950 leading-none">
-              {user?.email ?? 'User'}
+              {displayName}
             </p>
             <p className="mt-0.5 text-xs text-ink-subtle">
-              {user?.roles[0] ?? 'Member'}
+              {profile?.roles[0] ? profile.roles[0].replace('ROLE_', '') : user?.roles[0] ?? 'Member'}
             </p>
           </div>
-        </div>
+        </button>
       </div>
     </header>
   );

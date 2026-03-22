@@ -22,6 +22,7 @@ import {
 import storage from 'redux-persist/lib/storage'; // defaults to localStorage
 
 import authReducer from '@/features/auth/store/authSlice';
+import userReducer from '@/features/user/store/userSlice';
 import { authApi }  from '@/features/auth/api/authApi';
 
 // ── Root reducer ─────────────────────────────────────────────────────────────
@@ -29,6 +30,7 @@ import { authApi }  from '@/features/auth/api/authApi';
 const rootReducer = combineReducers({
   // Feature slices
   auth: authReducer,
+  user: userReducer,
 
   // RTK Query API reducers — one per feature's api definition
   [authApi.reducerPath]: authApi.reducer,

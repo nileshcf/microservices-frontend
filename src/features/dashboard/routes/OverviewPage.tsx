@@ -5,6 +5,7 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { selectCurrentUser } from '@/features/auth/store/authSelectors';
+import { selectUserProfile } from '@/features/user/store/userSelectors';
 import StatCard       from '@/features/dashboard/components/StatCard';
 import RecentActivity from '@/features/dashboard/components/RecentActivity';
 
@@ -38,7 +39,10 @@ const ActivityIcon = () => (
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 const OverviewPage: React.FC = () => {
-  const user = useSelector(selectCurrentUser);
+  const user    = useSelector(selectCurrentUser);
+  const profile = useSelector(selectUserProfile);
+
+  const displayName = profile?.name || profile?.username || user?.email?.split('@')[0] || 'there';
 
   const greeting = () => {
     const hour = new Date().getHours();
@@ -55,7 +59,7 @@ const OverviewPage: React.FC = () => {
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
             <h2 className="text-xl font-bold text-brand-950">
-              {greeting()}, {user?.email.split('@')[0] ?? 'there'} 👋
+              {greeting()}, {displayName} 👋
             </h2>
             <p className="mt-1 text-sm text-ink-muted">
               Here's what's happening with your account today.
@@ -118,20 +122,22 @@ const OverviewPage: React.FC = () => {
 
           <div className="flex flex-col items-center gap-3 pb-4 border-b border-surface-border">
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-950 text-2xl font-bold text-white">
-              {user?.email.charAt(0).toUpperCase() ?? '?'}
+              {(profile?.name || profile?.username || user?.email || '?').charAt(0).toUpperCase()}
             </div>
             <div className="text-center">
-              <p className="font-medium text-brand-950">{user?.email ?? '—'}</p>
-              <p className="text-xs text-ink-subtle mt-0.5">{user?.roles.join(', ') ?? 'User'}</p>
+              <p className="font-medium text-brand-950">{profile?.name || profile?.username || user?.email || '—'}</p>
+              <p className="text-xs text-ink-subtle mt-0.5">@{profile?.username || user?.email?.split('@')[0] || '—'}</p>
             </div>
           </div>
 
           <dl className="mt-4 space-y-3">
             {[
-              { label: 'Email',    value: user?.email    ?? '—' },
-              { label: 'Role',     value: user?.roles[0] ?? '—' },
-              { label: 'Member since', value: user?.createdAt
-                  ? new Date(user.createdAt).toLocaleDateString()
+              { label: 'Username',  value: profile?.username || '—' },
+              { label: 'Email',     value: profile?.email || user?.email || '—' },
+              { label: 'Phone',     value: profile?.phoneNumber?.toString() || '—' },
+              { label: 'Role',      value: (profile?.roles[0] || user?.roles[0] || '—').replace('ROLE_', '') },
+              { label: 'Member since', value: (profile?.createdAt || user?.createdAt)
+                  ? new Date(profile?.createdAt || user?.createdAt || '').toLocaleDateString()
                   : 'N/A'
               },
             ].map(({ label, value }) => (

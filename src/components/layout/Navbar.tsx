@@ -5,10 +5,19 @@
  *   1. Promo bar (thin strip with scrolling promo text)
  *   2. Main nav (logo · links · action icons)
  *   3. Mobile menu (slide-down drawer)
+ *
+ * Auth-aware: shows user avatar when logged in, otherwise "Sign In".
  */
 
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
+import { selectIsAuthenticated } from '@/features/auth/store/authSelectors';
+import { selectUserProfile, selectUserDisplayName, selectUserInitial } from '@/features/user/store/userSelectors';
+import { logoutThunk }     from '@/features/auth/store/authSlice';
+import { clearProfile }    from '@/features/user/store/userSlice';
+import { ROUTES }          from '@/config/constants';
+import type { AppDispatch } from '@/lib/redux/store';
 
 // ── Icons (inline SVGs) ──────────────────────────────────────────────────────
 
@@ -66,7 +75,15 @@ const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled]     = useState(false);
   const [promoIndex, setPromoIndex] = useState(0);
-  const location = useLocation();
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+
+  const location        = useLocation();
+  const navigate        = useNavigate();
+  const dispatch        = useDispatch<AppDispatch>();
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  const profile         = useSelector(selectUserProfile);
+  const displayName     = useSelector(selectUserDisplayName);
+  const initial         = useSelector(selectUserInitial);
 
   // Track scroll for shadow
   useEffect(() => {
@@ -83,10 +100,25 @@ const Navbar: React.FC = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Close mobile menu on route change
+  // Close menus on route change
   useEffect(() => {
     setMobileOpen(false);
+    setUserMenuOpen(false);
   }, [location.pathname]);
+
+  // Close user menu on outside click
+  useEffect(() => {
+    if (!userMenuOpen) return;
+    const handleClick = () => setUserMenuOpen(false);
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  }, [userMenuOpen]);
+
+  const handleLogout = async () => {
+    await dispatch(logoutThunk());
+    dispatch(clearProfile());
+    navigate(ROUTES.LOGIN, { replace: true });
+  };
 
   return (
     <header className="sticky top-0 z-50">
@@ -151,13 +183,65 @@ const Navbar: React.FC = () => {
               </span>
             </button>
 
-            {/* Sign In link */}
-            <Link
-              to="/auth/login"
-              className="hidden md:inline-flex text-[13px] font-medium text-brand-950 hover:text-brand-600 ml-2"
-            >
-              Sign In
-            </Link>
+            {/* Auth-aware: User avatar or Sign In */}
+            {isAuthenticated ? (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); setUserMenuOpen(!userMenuOpen); }}
+                  className="hidden md:flex items-center gap-2 ml-2"
+                  aria-label="User menu"
+                >
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-950 text-xs font-semibold text-white transition-transform hover:scale-105">
+                    {initial}
+                  </div>
+                  {displayName && (
+                    <span className="text-[13px] font-medium text-brand-950 max-w-[100px] truncate">
+                      {displayName}
+                    </span>
+                  )}
+                </button>
+
+                {/* Dropdown */}
+                {userMenuOpen && (
+                  <div className="absolute right-0 top-full mt-2 w-52 rounded-xl border border-surface-border bg-white py-2 shadow-card-lg animate-fade-in z-50">
+                    {profile && (
+                      <div className="px-4 py-2 border-b border-surface-border mb-1">
+                        <p className="text-sm font-semibold text-brand-950 truncate">{profile.name || profile.username}</p>
+                        <p className="text-xs text-ink-muted truncate">{profile.email}</p>
+                      </div>
+                    )}
+                    <Link
+                      to={ROUTES.DASHBOARD}
+                      className="block px-4 py-2 text-sm text-brand-950 hover:bg-surface-subtle transition-colors"
+                    >
+                      Dashboard
+                    </Link>
+                    <Link
+                      to={ROUTES.PROFILE}
+                      className="block px-4 py-2 text-sm text-brand-950 hover:bg-surface-subtle transition-colors"
+                    >
+                      Profile
+                    </Link>
+                    <div className="border-t border-surface-border mt-1 pt-1">
+                      <button
+                        onClick={handleLogout}
+                        className="w-full text-left px-4 py-2 text-sm text-accent hover:bg-accent-light transition-colors"
+                      >
+                        Sign Out
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                to="/auth/login"
+                className="hidden md:inline-flex text-[13px] font-medium text-brand-950 hover:text-brand-600 ml-2"
+              >
+                Sign In
+              </Link>
+            )}
 
             {/* Mobile menu toggle */}
             <button
@@ -185,12 +269,35 @@ const Navbar: React.FC = () => {
                 </Link>
               ))}
               <div className="pt-4 border-t border-surface-border mt-4">
-                <Link
-                  to="/auth/login"
-                  className="block py-3 text-lg font-semibold text-brand-950 hover:text-brand-600"
-                >
-                  Sign In
-                </Link>
+                {isAuthenticated ? (
+                  <>
+                    <Link
+                      to={ROUTES.DASHBOARD}
+                      className="block py-3 text-lg font-semibold text-brand-950 hover:text-brand-600"
+                    >
+                      Dashboard
+                    </Link>
+                    <Link
+                      to={ROUTES.PROFILE}
+                      className="block py-3 text-lg font-semibold text-brand-950 hover:text-brand-600"
+                    >
+                      Profile
+                    </Link>
+                    <button
+                      onClick={handleLogout}
+                      className="block py-3 text-lg font-semibold text-accent hover:text-accent-hover"
+                    >
+                      Sign Out
+                    </button>
+                  </>
+                ) : (
+                  <Link
+                    to="/auth/login"
+                    className="block py-3 text-lg font-semibold text-brand-950 hover:text-brand-600"
+                  >
+                    Sign In
+                  </Link>
+                )}
               </div>
             </div>
           </div>

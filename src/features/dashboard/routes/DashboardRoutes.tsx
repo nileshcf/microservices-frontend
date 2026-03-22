@@ -26,6 +26,7 @@ const UsersPage      = lazy(() =>
 const SettingsPage   = lazy(() =>
   import('@/features/dashboard/routes/PlaceholderPages').then((m) => ({ default: m.SettingsPage }))
 );
+const ProfilePage    = lazy(() => import('@/features/user/routes/ProfilePage'));
 
 const PageSpinner: React.FC = () => (
   <div className="flex h-64 items-center justify-center">
@@ -46,6 +47,7 @@ const DashboardRoutes: React.FC = () => (
       <Route path="analytics"       element={withSuspense(AnalyticsPage)} />
       <Route path="users"           element={withSuspense(UsersPage)}     />
       <Route path="settings"        element={withSuspense(SettingsPage)}  />
+      <Route path="profile"         element={withSuspense(ProfilePage)}   />
       <Route path="*" element={<Navigate to="/dashboard" replace />}      />
     </Route>
   </Routes>

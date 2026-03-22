@@ -29,15 +29,21 @@ import type { ApiError }        from '@/types/api.types';
 export const tokenStorage = {
   getAccess():  string | null { return localStorage.getItem(env.TOKEN_STORAGE_KEY); },
   getRefresh(): string | null { return localStorage.getItem(`${env.TOKEN_STORAGE_KEY}_refresh`); },
+  getEmail():   string | null { return localStorage.getItem(`${env.TOKEN_STORAGE_KEY}_email`); },
 
   setTokens(access: string, refresh: string): void {
     localStorage.setItem(env.TOKEN_STORAGE_KEY, access);
     localStorage.setItem(`${env.TOKEN_STORAGE_KEY}_refresh`, refresh);
   },
 
+  setEmail(email: string): void {
+    localStorage.setItem(`${env.TOKEN_STORAGE_KEY}_email`, email);
+  },
+
   clear(): void {
     localStorage.removeItem(env.TOKEN_STORAGE_KEY);
     localStorage.removeItem(`${env.TOKEN_STORAGE_KEY}_refresh`);
+    localStorage.removeItem(`${env.TOKEN_STORAGE_KEY}_email`);
   },
 };
 
@@ -59,6 +65,10 @@ apiClient.interceptors.request.use(
     const token = tokenStorage.getAccess();
     if (token && config.headers) {
       config.headers['Authorization'] = `Bearer ${token}`;
+    }
+    const email = tokenStorage.getEmail();
+    if (email && config.headers) {
+      config.headers['X-User-Email'] = email;
     }
     return config;
   },

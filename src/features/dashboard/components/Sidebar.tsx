@@ -7,6 +7,8 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { logoutThunk }          from '@/features/auth/store/authSlice';
 import { selectCurrentUser }    from '@/features/auth/store/authSelectors';
+import { selectUserProfile }    from '@/features/user/store/userSelectors';
+import { clearProfile }         from '@/features/user/store/userSlice';
 import { ROUTES }               from '@/config/constants';
 import type { AppDispatch }     from '@/lib/redux/store';
 
@@ -59,15 +61,26 @@ const navItems: NavItem[] = [
       </svg>
     ),
   },
+  {
+    label: 'Profile',
+    to:    ROUTES.PROFILE,
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+        <path fillRule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clipRule="evenodd" />
+      </svg>
+    ),
+  },
 ];
 
 const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
   const user     = useSelector(selectCurrentUser);
+  const profile  = useSelector(selectUserProfile);
 
   const handleLogout = async () => {
     await dispatch(logoutThunk());
+    dispatch(clearProfile());
     navigate(ROUTES.LOGIN, { replace: true });
   };
 
@@ -125,16 +138,24 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
 
       {/* User + Logout */}
       <div className="border-t border-surface-border p-3">
-        {user && (
-          <div className="mb-2 flex items-center gap-3 rounded-xl px-3 py-2">
+        {(user || profile) && (
+          <NavLink
+            to={ROUTES.PROFILE}
+            onClick={onClose}
+            className="mb-2 flex items-center gap-3 rounded-xl px-3 py-2 hover:bg-surface-subtle transition-colors"
+          >
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-950 text-sm font-semibold text-white">
-              {user.email.charAt(0).toUpperCase()}
+              {(profile?.name || profile?.username || user?.email || '?').charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-brand-950">{user.email}</p>
-              <p className="truncate text-xs text-ink-subtle">{user.roles[0] ?? 'User'}</p>
+              <p className="truncate text-sm font-medium text-brand-950">
+                {profile?.name || profile?.username || user?.email}
+              </p>
+              <p className="truncate text-xs text-ink-subtle">
+                {profile?.email || user?.roles[0] || 'Member'}
+              </p>
             </div>
-          </div>
+          </NavLink>
         )}
 
         <button

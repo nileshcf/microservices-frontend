@@ -36,6 +36,7 @@ export const loginThunk = createAsyncThunk<
         credentials,
       );
       tokenStorage.setTokens(data.accessToken, data.refreshToken);
+      tokenStorage.setEmail(data.email);
       return data;
     } catch (error) {
       const axiosErr = error as AxiosError<ApiError>;

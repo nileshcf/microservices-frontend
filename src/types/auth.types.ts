@@ -43,11 +43,25 @@ export interface RefreshTokenRequest {
  * Maps to Spring Security's UserDetails / a UserDto.
  */
 export interface User {
-  readonly userId:    string;
-  readonly email:     string;
+  readonly userId:        string;
+  readonly email:         string;
+  readonly username:      string;
+  readonly name:          string;
+  readonly phoneNumber:   number;
+  readonly avatarUrl:     string;
   /** e.g. ["ROLE_USER", "ROLE_ADMIN"] — matches Spring's GrantedAuthority */
-  readonly roles:     readonly string[];
-  readonly createdAt?: string; // ISO-8601 — may not always be present
+  readonly roles:         readonly string[];
+  readonly emailVerified: boolean;
+  readonly createdAt:     string;  // ISO-8601
+  readonly updatedAt:     string;  // ISO-8601
+}
+
+/** Payload sent to PUT /api/users/me — all fields optional */
+export interface UpdateUserRequest {
+  readonly username?:    string;
+  readonly name?:        string;
+  readonly phoneNumber?: number;
+  readonly avatarUrl?:   string;
 }
 
 /**
